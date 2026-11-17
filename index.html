@@ -35,8 +35,8 @@ head: |
         <div class="hero-content">
             <div class="hero-text">
                 <h1 class="name">VAHID <span class="highlight">MOEINIFAR</span></h1>
-                <h2 class="title"> FULL-STACK WEB APPLICATION DEVELOPER</h2>
-                <p class="description"> DEVELOPING HIGH-PERFORMANCE SOFTWARE ACROSS WEB AND DESKTOP. SPECIALIZING IN ASP.NET/REACT AND C++/QT. CURRENTLY PURSUING PHD AT AGH UNIVERSITY.</p>
+                <h2 class="title"> C++ Software Engineer</h2>
+                <p class="description"> C++ software engineer with 7+ years of professional experience building and maintaining production C++ systems. CURRENTLY PURSUING PHD AT AGH UNIVERSITY.</p>
                 <div class="hero-buttons">
                     <a href="#contact" class="btn btn-primary"> CONTACT ME</a>
                     <a href="#projects" class="btn btn-secondary"> VIEW PROJECTS</a>
@@ -64,9 +64,19 @@ head: |
         <div class="about-content">
             <div class="about-text">
                 <h3>PROFILE</h3>
-                <p>I design and build high-performance software across web, desktop, and embedded platforms. My work spans ASP.NET and React-based web systems, C++/Qt Quick applications, and service-oriented architectures with CI/CD automation.</p>
+                <p>C++ software engineer with 7+ years of professional experience building and maintaining production C++ systems (2018–2025), working with modern C++ (14/17), Qt, CMake and Git on Linux and Windows. I take ownership of components end to end: design, implementation, debugging, performance tuning and testing with GoogleTest. Alongside my PhD in Computer Science at AGH Kraków, I run large compute jobs on the LUMI supercomputer and PL-Grid (SLURM, Linux). MSc in Computer Engineering. </p>
                 <div class="skills">
                     <div class="skill-categories">
+                        
+                        <div class="category">
+                            <h4><i class="fas fa-server"></i> BACKEND</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">C++</span>
+                                <span class="skill-tag">QT Quick</span>
+                                <span class="skill-tag">C#</span>
+                                <span class="skill-tag">ASP.NET</span>
+                            </div>
+                        </div>
                         <div class="category">
                             <h4><i class="fas fa-code"></i> FRONTEND</h4>
                             <div class="skill-tags">
@@ -74,14 +84,6 @@ head: |
                                 <span class="skill-tag">JAVASCRIPT</span>
                                 <span class="skill-tag">REACT</span>
                                 <span class="skill-tag">QML</span>
-                            </div>
-                        </div>
-                        <div class="category">
-                            <h4><i class="fas fa-server"></i> BACKEND</h4>
-                            <div class="skill-tags">
-                                <span class="skill-tag">C++</span>
-                                <span class="skill-tag">C#</span>
-                                <span class="skill-tag">ASP.NET</span>
                             </div>
                         </div>
                         <div class="category">
@@ -123,7 +125,110 @@ head: |
 <section id="projects" class="section pixel-grid">
     <div class="container">
         <h2 class="section-title">MY <span class="highlight">PROJECTS</span></h2>
-        
+          <!-- Qt/Desktop Applications -->
+        <div class="project-category">
+            <h3 class="category-title">
+                <i class="fas fa-desktop"></i> QT & DESKTOP APPS
+            </h3>
+            <div class="projects-grid">
+                 <!-- GDSS -->
+                <div class="project-card pixel-border">
+                    <div class="project-image">
+                        <img src="assets/images/GDSS.png" alt="GDSS">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Group Decision Support App</h3>
+                            <span class="project-badge">QT 6</span>
+                        </div>
+                        <p>A desktop app for multi-criteria group decision making. Several experts score a set of options on weighted criteria. The app combines their opinions into one group ranking, measures how much the experts agree, and runs consensus rounds until agreement is high enough.</p>
+                        <div class="project-tech">
+                            <span>C++17</span>
+                            <span>QT 6</span>
+                            <span>QML</span>
+                            <span>CMAKE</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/vahidmoeinifar/Group-Decision-Support-App" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> SOURCE CODE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Car Dashboard -->
+                <div class="project-card pixel-border">
+                    <div class="project-image">
+                        <img src="assets/images/cardashboard.png" alt="Car Dashboard">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>QT CAR DASHBOARD</h3>
+                            <span class="project-badge">QT 6</span>
+                        </div>
+                        <p>Modern car dashboard simulation built with Qt 6, featuring realistic instrument clusters and ADAS visualizations.</p>
+                        <div class="project-tech">
+                            <span>QT 6</span>
+                            <span>QML</span>
+                            <span>C++</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/vahidmoeinifar/CarDashboard_01" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> SOURCE CODE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- File Manager -->
+                <div class="project-card pixel-border">
+                    <div class="project-image">
+                        <img src="assets/images/file manager.png" alt="File Manager">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3> QT FILE MANAGER</h3>
+                            <span class="project-badge">DESKTOP APP</span>
+                        </div>
+                        <p>Cross-platform file manager application with modern UI, file operations, and tabbed interface.</p>
+                        <div class="project-tech">
+                            <span>QT 5</span>
+                            <span>QML</span>
+                            <span>C++</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/vahidmoeinifar/File-Manager" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> SOURCE CODE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Login System -->
+                <div class="project-card pixel-border">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Login System">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3> QT LOGIN SYSTEM</h3>
+                            <span class="project-badge">SECURITY</span>
+                        </div>
+                        <p>Secure user authentication system with password hashing, email verification, and password recovery.</p>
+                        <div class="project-tech">
+                            <span>QT</span>
+                            <span>SQLITE</span>
+                            <span>PASSWORD HASHING</span>
+                            <span>CRYPTOGRAPHY</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/vahidmoeinifar/QT-Login-App" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> SOURCE CODE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Web Projects -->
         <div class="project-category">
             <h3 class="category-title">
@@ -207,86 +312,7 @@ head: |
             </div>
         </div>
         
-        <!-- Qt/Desktop Applications -->
-        <div class="project-category">
-            <h3 class="category-title">
-                <i class="fas fa-desktop"></i> QT & DESKTOP APPS
-            </h3>
-            <div class="projects-grid">
-                <!-- Car Dashboard -->
-                <div class="project-card pixel-border">
-                    <div class="project-image">
-                        <img src="assets/images/cardashboard.png" alt="Car Dashboard">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <h3>QT CAR DASHBOARD</h3>
-                            <span class="project-badge">QT 6</span>
-                        </div>
-                        <p>Modern car dashboard simulation built with Qt 6, featuring realistic instrument clusters and ADAS visualizations.</p>
-                        <div class="project-tech">
-                            <span>QT 6</span>
-                            <span>QML</span>
-                            <span>C++</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/vahidmoeinifar/CarDashboard_01" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> SOURCE CODE
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- File Manager -->
-                <div class="project-card pixel-border">
-                    <div class="project-image">
-                        <img src="assets/images/file manager.png" alt="File Manager">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <h3> QT FILE MANAGER</h3>
-                            <span class="project-badge">DESKTOP APP</span>
-                        </div>
-                        <p>Cross-platform file manager application with modern UI, file operations, and tabbed interface.</p>
-                        <div class="project-tech">
-                            <span>QT 5</span>
-                            <span>QML</span>
-                            <span>C++</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/vahidmoeinifar/File-Manager" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> SOURCE CODE
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Login System -->
-                <div class="project-card pixel-border">
-                    <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Login System">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <h3> QT LOGIN SYSTEM</h3>
-                            <span class="project-badge">SECURITY</span>
-                        </div>
-                        <p>Secure user authentication system with password hashing, email verification, and password recovery.</p>
-                        <div class="project-tech">
-                            <span>QT</span>
-                            <span>SQLITE</span>
-                            <span>PASSWORD HASHING</span>
-                            <span>CRYPTOGRAPHY</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/vahidmoeinifar/QT-Login-App" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> SOURCE CODE
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      
     </div>
 </section>
 
