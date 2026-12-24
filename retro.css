@@ -1106,3 +1106,56 @@ body::after {
     .retro-name { letter-spacing: 0; }
     .retro-job-head, .retro-edu-row { flex-direction: column; }
 }
+/* ============================================================
+   MOBILE MENU TOGGLE (hamburger)
+   ============================================================ */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid #1f8f14;
+    color: #39ff14;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-right: 10px;
+    transition: .15s;
+}
+.menu-toggle:hover {
+    background: #39ff14;
+    border-color: #39ff14;
+}
+.menu-toggle:hover .menu-bar { background: #000; }
+
+.menu-bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #39ff14;
+    transition: .2s;
+}
+
+/* Only show on mobile */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; }
+    .nav-container {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+    /* nav-links stays as-is: hidden until .active */
+}
+
+/* Optional: turn hamburger into X when open */
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
