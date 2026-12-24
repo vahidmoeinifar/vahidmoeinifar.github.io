@@ -52,14 +52,6 @@
     <i class="fas fa-user"></i> About
 </a>
 
-<a href="/#projects">
-    <i class="fas fa-code"></i> Projects
-</a>
-
-<a href="/#cv">
-    <i class="fas fa-file-alt"></i> Resume
-</a>
-
 <a href="/phd.html">
     <i class="fas fa-graduation-cap"></i> PhD Studies
 </a>
@@ -78,31 +70,29 @@
 
 </div>
         
-        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
-            <i class="fas fa-moon"></i>
-        </button>
-        <button class="menu-toggle" id="menuToggle">
-            <i class="fas fa-bars"></i>
-        </button>
+       
     </div>
 </nav>
 
     
     <main>
-        <!-- Your existing content -->
+        <link rel="stylesheet" href="/books.css">
+<link rel="stylesheet" href="/retro.css">
 
-<link rel="stylesheet" href="/books.css">
+<div class="retro-wrap">
+    <div class="retro-container">
 
-<section class="section">
-    <div class="container">
-        <!-- Title -->
-        <h1 class="page-title">My Books</h1>
-        <p class="page-subtitle">Published works in Persian literature and linguistics</p>
+        <header class="retro-header">
+            <div class="retro-prompt">vahid@agh:~/books$ ls -la</div>
+            <h1 class="retro-name">MY BOOKS</h1>
+            <div class="retro-role">Published works in Persian literature and linguistics</div>
+            <div class="retro-loc">3 titles · ISBN registered</div>
+        </header>
 
-        <!-- Books Grid -->
+        <h1 class="page-title" style="display:none;">My Books</h1>
+        <p class="page-subtitle" style="display:none;">Published works in Persian literature and linguistics</p>
+
         <div class="books-grid">
-            
-            <!-- BAO -->
             <div class="book-card">
                 <div class="book-cover">
                     <img src="/assets/images/book1.jpg" alt="BAO Book Cover" class="book-image">
@@ -119,8 +109,7 @@
                     </a>
                 </div>
             </div>
-            
-            <!-- Narration of My Life -->
+
             <div class="book-card">
                 <div class="book-cover">
                     <img src="/assets/images/book2.jpg" alt="Narration of My Life Book Cover" class="book-image">
@@ -137,8 +126,7 @@
                     </a>
                 </div>
             </div>
-            
-            <!-- Qashqai Turkish Grammar -->
+
             <div class="book-card">
                 <div class="book-cover">
                     <img src="/assets/images/book3.jpg" alt="Qashqai Turkish Grammar Book Cover" class="book-image">
@@ -155,20 +143,14 @@
                     </a>
                 </div>
             </div>
-            
         </div>
 
-   
-
-        <!-- Back Button -->
         <div class="back-section">
-            <a href="/" class="back-button">
-                <i class="fas fa-arrow-left"></i> Back to Home
-            </a>
+            <a href="/" class="back-button">&lt; cd .. / back to home</a>
         </div>
 
     </div>
-</section>
+</div>
     </main>
     
       <footer class="footer">
@@ -184,14 +166,6 @@
       <!-- ← Reads from _config.yml -->
         <a href="/#about">
             <i class="fas fa-user"></i> About
-        </a>
-      <!-- ← Reads from _config.yml -->
-        <a href="/#projects">
-            <i class="fas fa-code"></i> Projects
-        </a>
-      <!-- ← Reads from _config.yml -->
-        <a href="/#cv">
-            <i class="fas fa-file-alt"></i> Resume
         </a>
       <!-- ← Reads from _config.yml -->
         <a href="/phd.html">

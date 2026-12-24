@@ -19,38 +19,89 @@ head: |
         ]
     }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/retro.css' | relative_url }}">
 ---
 
-<link rel="stylesheet" href="{{ '/books.css' | relative_url }}">
+
+<link rel="stylesheet" href="{{ '/retro.css' | relative_url }}">
 
 <div class="retro-wrap">
     <div class="retro-container">
 
-        <header class="retro-header">
-            <div class="retro-prompt">vahid@agh:~$ whoami</div>
-            <h1 class="retro-name">VAHID MOEINIFAR</h1>
-            <div class="retro-role">C++ Software Engineer · Modern C++ &amp; Qt Quick</div>
-            <div class="retro-loc">Kraków, Poland · AGH University of Science and Technology</div>
-            <div class="retro-contact-row">
-                <span>tel:</span><a href="tel:+48517186674">+48 517 186 674</a>
-                <span>mail:</span><a href="mailto:va.moeinifar@gmail.com">va.moeinifar@gmail.com</a>
-                <span>web:</span><a href="https://vahidmoeinifar.github.io" target="_blank" rel="noopener">vahidmoeinifar.github.io</a>
-                <span>gh:</span><a href="https://github.com/vahidmoeinifar" target="_blank" rel="noopener">github.com/vahidmoeinifar</a>
-            </div>
-        </header>
+        <!-- ================= HERO + SCANNER ================= -->
+        <div class="retro-hero" id="home">
+            <header class="retro-header">
+                <div class="retro-prompt">vahid@pc:~$ whoami</div>
+                <h1 class="retro-name">VAHID MOEINIFAR</h1>
+                <div class="retro-role">C++ Software Engineer · Modern C++ &amp; Qt Quick</div>
+                <div class="retro-loc">Kraków, Poland · AGH University of Science and Technology</div>
+                <div class="retro-contact-row">
+                    <span>tel:</span><a href="tel:+48517186674">+48 517 186 674</a>
+                    <span>mail:</span><a href="mailto:va.moeinifar@gmail.com">va.moeinifar@gmail.com</a>
+                    <span>gh:</span><a href="https://github.com/vahidmoeinifar" target="_blank" rel="noopener">github.com/vahidmoeinifar</a>
+                </div>
+            </header>
 
-        <section class="retro-section" data-label="SUMMARY">
+            <aside class="retro-scan-frame">
+                <div class="retro-scan-viewport">
+                    <img src="{{ '/assets/images/profile2.png' | relative_url }}" alt="Vahid Moeinifar" class="retro-scan-img">
+                    <img src="{{ '/assets/images/alien.png' | relative_url }}" alt="" aria-hidden="true" class="retro-scan-alien">
+                    <div class="retro-scan-corners"></div>
+                    <div class="retro-scan-reticle"></div>
+                </div>
+                <div class="retro-scan-status">
+                    <div class="retro-scan-status-row retro-scan-status-row-human">
+                        <span class="retro-scan-dot"></span>
+                        <span>SCANNING</span>
+                    </div>
+                    <div class="retro-scan-status-row retro-scan-status-row-alien">
+                        <span class="retro-scan-dot retro-scan-dot-alien"></span>
+                        <span>ANOMALY DETECTED</span>
+                    </div>
+                </div>
+                <div class="retro-scan-details">
+                    <div class="retro-scan-details-row retro-scan-details-row-human">
+                        <div><strong>ID</strong> VAHID.M</div>
+                        <div><strong>MATCH</strong> 99.8%</div>
+                        <div><strong>STATUS</strong> VERIFIED</div>
+                    </div>
+                    <div class="retro-scan-details-row retro-scan-details-row-alien">
+                        <div><strong>ID</strong> UNKNOWN</div>
+                        <div><strong>SPECIES</strong> ALIEN</div>
+                        <div><strong>STATUS</strong> EXPOSED</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ================= ABOUT ================= -->
+        <section class="retro-section" data-label="ABOUT" id="about">
             <div class="retro-section-body retro-summary">
                 <p>C++ and Qt Quick developer with <strong>3+ years of professional experience</strong> building desktop and embedded-style applications with C++17, QML and SQLite — and <strong>7+ years in software development</strong> overall (also C# and ASP.NET). I connect QML interfaces to C++ logic, write unit tests with GoogleTest, and work with CMake and Git on Windows and Linux.</p>
                 <p>MSc in Computer Engineering. PhD student at AGH University of Krakow, with <strong>all coursework completed</strong> and available full time.</p>
+
+                <div class="retro-facts">
+                    <div class="retro-fact">
+                        <div class="retro-fact-num">3+</div>
+                        <div class="retro-fact-label">years C++ · Qt</div>
+                    </div>
+                    <div class="retro-fact">
+                        <div class="retro-fact-num">7+</div>
+                        <div class="retro-fact-label">years SW dev</div>
+                    </div>
+                    <div class="retro-fact">
+                        <div class="retro-fact-num">PhD</div>
+                        <div class="retro-fact-label">at AGH Kraków</div>
+                    </div>
+                    <div class="retro-fact">
+                        <div class="retro-fact-num">3</div>
+                        <div class="retro-fact-label">books published</div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="retro-section" data-label="CORE SKILLS">
+        <!-- ================= CORE SKILLS ================= -->
+        <section class="retro-section" data-label="CORE SKILLS" id="skills">
             <div class="retro-section-body">
                 <div class="retro-tag-group">
                     <div class="retro-tag-label">LANGUAGES &amp; UI</div>
@@ -79,7 +130,8 @@ head: |
             </div>
         </section>
 
-        <section class="retro-section" data-label="PROFESSIONAL EXPERIENCE">
+        <!-- ================= PROFESSIONAL EXPERIENCE ================= -->
+        <section class="retro-section" data-label="PROFESSIONAL EXPERIENCE" id="experience">
             <div class="retro-section-body">
                 <div class="retro-job">
                     <div class="retro-job-head">
@@ -119,7 +171,10 @@ head: |
             </div>
         </section>
 
-        <section class="retro-section" data-label="RESEARCH &amp; TECHNICAL PROJECTS">
+    
+
+        <!-- ================= RESEARCH ================= -->
+        <section class="retro-section" data-label="RESEARCH &amp; TECHNICAL PROJECTS" id="research">
             <div class="retro-section-body">
                 <div class="retro-research">
                     <div class="retro-job-head">
@@ -137,43 +192,10 @@ head: |
             </div>
         </section>
 
-        <section class="retro-section" data-label="EDUCATION">
-            <div class="retro-section-body">
-                <div class="retro-edu-row">
-                    <div><div class="retro-edu-title">PhD in Computer Science</div><div class="retro-edu-school">AGH University of Krakow, Poland</div></div>
-                    <div class="retro-edu-date">2025 → present</div>
-                </div>
-                <div class="retro-edu-row">
-                    <div><div class="retro-edu-title">MSc in Computer Engineering</div><div class="retro-edu-school">Ankara University, Türkiye</div></div>
-                </div>
-                <div class="retro-edu-row">
-                    <div><div class="retro-edu-title">BSc in Computer Engineering</div><div class="retro-edu-school">Shahid Bahonar University, Shiraz, Iran</div></div>
-                </div>
-            </div>
-        </section>
+    
 
-        <section class="retro-section" data-label="CERTIFICATIONS">
-            <div class="retro-section-body">
-                <div class="retro-cert">
-                    <div class="retro-cert-icon">[#]</div>
-                    <div><div class="retro-cert-title">HPC Summer School</div><div class="retro-cert-sub">Linux, supercomputer basics, scalability</div></div>
-                </div>
-                <div class="retro-cert">
-                    <div class="retro-cert-icon">[#]</div>
-                    <div><div class="retro-cert-title">Qt Core Intermediate</div><div class="retro-cert-sub">Udemy</div></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="retro-section" data-label="LANGUAGES">
-            <div class="retro-section-body">
-                <div class="retro-tags retro-lang-tags">
-                    <span class="retro-tag">English — C1</span><span class="retro-tag">Polish — A1</span><span class="retro-tag">Persian — Native</span><span class="retro-tag">Turkish — Native</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="retro-section" data-label="ACADEMIC PUBLICATIONS">
+        <!-- ================= PUBLICATIONS ================= -->
+        <section class="retro-section" data-label="ACADEMIC PUBLICATIONS" id="publications">
             <div class="retro-section-body">
                 <div class="retro-pub-box">
                     <p>For a complete and up-to-date list of my publications, please visit my Google Scholar profile.</p>
@@ -182,25 +204,49 @@ head: |
             </div>
         </section>
 
-        <section class="retro-section" data-label="SCHOLARSHIP &amp; GRANTS">
+        <!-- ================= CONTACT ================= -->
+        <section class="retro-section" data-label="CONTACT" id="contact">
             <div class="retro-section-body">
-                <div class="retro-scholar">
-                    <div class="retro-scholar-title">PhD Scholarship at AGH University</div>
-                    <div class="retro-scholar-sub">Granted PhD student at AGH University of Science and Technology</div>
+                <div class="retro-cta" style="margin-bottom: 20px;">
+                    <h3>Research &amp; Development Collaboration</h3>
+                    <p>I am open to collaborating on C++ / Qt projects and research papers. If you would like to build something together or publish a paper, feel free to contact me.</p>
+                    <div class="email">vmoeinifar[at]agh.edu.pl</div>
                 </div>
-                <div class="retro-scholar">
-                    <div class="retro-scholar-title">Turkish Higher Education Scholarship</div>
-                    <div class="retro-scholar-sub">YTB (Türkiye Bursları) scholarship for Master's studies in Turkey</div>
+
+                <div class="retro-contact-grid">
+                    <a href="mailto:va.moeinifar@gmail.com" class="retro-contact-card">
+                        <span class="retro-contact-icon">&gt;</span>
+                        <div>
+                            <div class="retro-contact-label">Email</div>
+                            <div class="retro-contact-value">va.moeinifar@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="tel:+48517186674" class="retro-contact-card">
+                        <span class="retro-contact-icon">&gt;</span>
+                        <div>
+                            <div class="retro-contact-label">Phone</div>
+                            <div class="retro-contact-value">+48 517 186 674</div>
+                        </div>
+                    </a>
+                    <a href="https://github.com/vahidmoeinifar" target="_blank" rel="noopener" class="retro-contact-card">
+                        <span class="retro-contact-icon">&gt;</span>
+                        <div>
+                            <div class="retro-contact-label">GitHub</div>
+                            <div class="retro-contact-value">github.com/vahidmoeinifar</div>
+                        </div>
+                    </a>
+                    <a href="https://scholar.google.com/citations?user=Te2QzJkAAAAJ&hl=en" target="_blank" rel="noopener" class="retro-contact-card">
+                        <span class="retro-contact-icon">&gt;</span>
+                        <div>
+                            <div class="retro-contact-label">Google Scholar</div>
+                            <div class="retro-contact-value">View publications</div>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <div class="retro-cta">
-            <h3>Research &amp; Development Collaboration</h3>
-            <p>I am open to collaborating on C++ / Qt projects and research papers. If you would like to build something together or publish a paper, feel free to contact me.</p>
-            <div class="email">vmoeinifar[at]agh.edu.pl</div>
-        </div>
-
+        <!-- ================= BACK ================= -->
         <div class="retro-back">
             <a href="index.html">&lt; cd .. / back to home</a>
         </div>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}C++ / Qt developer, PhD researcher, and published author.{% endif %}">
+    <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}Vahid Moeinifar, C++, Qt, QML, PhD{% endif %}">
+    <meta name="author" content="Vahid Moeinifar">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:title" content="{% if page.title %}{{ page.title }} | Vahid Moeinifar{% else %}Vahid Moeinifar{% endif %}">
+    <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}C++ / Qt developer and PhD researcher.{% endif %}">
+    <meta property="og:image" content="{{ site.url }}/assets/images/og-image.jpg">
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <title>{{ page.title }} | {{ site.title }}</title>
+
+    <link rel="icon" type="image/x-icon" href="{{ '/assets/favicon/favicon.ico' | relative_url }}">
+
+    <!-- ONLY retro.css — no style.css, no books.css -->
+    <link rel="stylesheet" href="{{ '/retro.css' | relative_url }}">
+
+    {{ page.head }}
+</head>
+<body>
+    {% include header.html %}
+
+    <main>
+        {{ content }}
+    </main>
+
+    {% include footer.html %}
+
+    <script src="{{ '/script.js' | relative_url }}"></script>
+</body>
+</html>
