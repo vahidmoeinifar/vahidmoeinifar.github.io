@@ -5,61 +5,43 @@ description: "Published books by Vahid Moeinifar: BAO (Persian novel), Narration
 keywords: "Persian literature, Qashqai Turkish, linguistics, published author, novels, grammar book, ISBN 978-622-6849-00-5"
 og_image: "/assets/images/profile2.png"
 head: |
-    <!-- Schema.org markup for Book -->
     <script type="application/ld+json">
     [{
-        "@context": "https://schema.org",
-        "@type": "Book",
-        "name": "BAO",
-        "author": {
-            "@type": "Person",
-            "name": "Vahid Moeinifar"
-        },
-        "isbn": "978-622-6849-00-5",
-        "inLanguage": "Persian",
-        "genre": "Fiction"
-    },
-    {
-        "@context": "https://schema.org",
-        "@type": "Book",
-        "name": "Narration of My Life",
-        "author": {
-            "@type": "Person",
-            "name": "Vahid Moeinifar"
-        },
-        "isbn": "978-622-6849-26-5",
-        "inLanguage": "Persian",
-        "genre": "Fiction"
-    },
-    {
-        "@context": "https://schema.org",
-        "@type": "Book",
-        "name": "Qashqai Turkish Grammar",
-        "author": {
-            "@type": "Person",
-            "name": "Vahid Moeinifar"
-        },
-        "isbn": "978-622-6849-01-2",
-        "inLanguage": ["Qashqai Turkish", "English"],
-        "genre": "Linguistics, Academic"
+        "@context": "https://schema.org", "@type": "Book", "name": "BAO",
+        "author": { "@type": "Person", "name": "Vahid Moeinifar" },
+        "isbn": "978-622-6849-00-5", "inLanguage": "Persian", "genre": "Fiction"
+    },{
+        "@context": "https://schema.org", "@type": "Book", "name": "Narration of My Life",
+        "author": { "@type": "Person", "name": "Vahid Moeinifar" },
+        "isbn": "978-622-6849-26-5", "inLanguage": "Persian", "genre": "Fiction"
+    },{
+        "@context": "https://schema.org", "@type": "Book", "name": "Qashqai Turkish Grammar",
+        "author": { "@type": "Person", "name": "Vahid Moeinifar" },
+        "isbn": "978-622-6849-01-2", "inLanguage": ["Qashqai Turkish", "English"], "genre": "Linguistics, Academic"
     }]
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/retro.css' | relative_url }}">
 ---
-
-<!-- Your existing content -->
 
 <link rel="stylesheet" href="{{ '/books.css' | relative_url }}">
 
-<section class="section">
-    <div class="container">
-        <!-- Title -->
-        <h1 class="page-title">My Books</h1>
-        <p class="page-subtitle">Published works in Persian literature and linguistics</p>
+<div class="retro-wrap">
+    <div class="retro-container">
 
-        <!-- Books Grid -->
+        <header class="retro-header">
+            <div class="retro-prompt">vahid@agh:~/books$ ls -la</div>
+            <h1 class="retro-name">MY BOOKS</h1>
+            <div class="retro-role">Published works in Persian literature and linguistics</div>
+            <div class="retro-loc">3 titles · ISBN registered</div>
+        </header>
+
+        <h1 class="page-title" style="display:none;">My Books</h1>
+        <p class="page-subtitle" style="display:none;">Published works in Persian literature and linguistics</p>
+
         <div class="books-grid">
-            
-            <!-- BAO -->
             <div class="book-card">
                 <div class="book-cover">
                     <img src="{{ '/assets/images/book1.jpg' | relative_url }}" alt="BAO Book Cover" class="book-image">
@@ -76,8 +58,7 @@ head: |
                     </a>
                 </div>
             </div>
-            
-            <!-- Narration of My Life -->
+
             <div class="book-card">
                 <div class="book-cover">
                     <img src="{{ '/assets/images/book2.jpg' | relative_url }}" alt="Narration of My Life Book Cover" class="book-image">
@@ -94,8 +75,7 @@ head: |
                     </a>
                 </div>
             </div>
-            
-            <!-- Qashqai Turkish Grammar -->
+
             <div class="book-card">
                 <div class="book-cover">
                     <img src="{{ '/assets/images/book3.jpg' | relative_url }}" alt="Qashqai Turkish Grammar Book Cover" class="book-image">
@@ -112,17 +92,11 @@ head: |
                     </a>
                 </div>
             </div>
-            
         </div>
 
-   
-
-        <!-- Back Button -->
         <div class="back-section">
-            <a href="{{ '/' | relative_url }}" class="back-button">
-                <i class="fas fa-arrow-left"></i> Back to Home
-            </a>
+            <a href="{{ '/' | relative_url }}" class="back-button">&lt; cd .. / back to home</a>
         </div>
 
     </div>
-</section>
+</div>

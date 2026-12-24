@@ -1,0 +1,655 @@
+/* ============================================================
+   RETRO THEME — shared across index / phd / my-books
+   Scoped under .retro-wrap so it never touches style.css
+   ============================================================ */
+
+.retro-wrap {
+    --r-bg:        #0b0f0c;
+    --r-bg-2:      #111a13;
+    --r-panel:     #0f1710;
+    --r-green:     #39ff14;
+    --r-green-dim: #1f8f14;
+    --r-amber:     #ffb000;
+    --r-cyan:      #00e5ff;
+    --r-red:       #ff3b3b;
+    --r-text:      #c8ffc8;
+    --r-muted:     #6f9b6f;
+    --r-border:    #1f8f14;
+    --r-font:      'IBM Plex Mono', 'Fira Code', ui-monospace, monospace;
+    --r-display:   'Press Start 2P', 'IBM Plex Mono', monospace;
+
+    background:
+        radial-gradient(ellipse at top, #122016 0%, var(--r-bg) 60%),
+        var(--r-bg);
+    color: var(--r-text);
+    font-family: var(--r-font);
+    line-height: 1.65;
+    padding: 90px 0 60px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+/* CRT scanlines + vignette overlay */
+.retro-wrap::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0) 0px,
+            rgba(0,0,0,0) 2px,
+            rgba(0,0,0,0.18) 3px,
+            rgba(0,0,0,0) 4px
+        );
+    mix-blend-mode: multiply;
+    opacity: .55;
+}
+.retro-wrap::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    background: radial-gradient(ellipse at center,
+        rgba(0,0,0,0) 55%,
+        rgba(0,0,0,0.55) 100%);
+}
+
+.retro-wrap a { color: var(--r-cyan); text-decoration: none; }
+.retro-wrap a:hover { color: var(--r-amber); text-decoration: underline; }
+
+.retro-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* ============================================================
+   RETRO NAVBAR (replaces the modern navbar visually)
+   ============================================================ */
+.retro-wrap .navbar {
+    background: rgba(11, 15, 12, 0.92) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--r-border) !important;
+    box-shadow: 0 0 24px rgba(57,255,20,.08);
+    z-index: 1000;
+}
+.retro-wrap .navbar::before {
+    content: "┌─ MENU ────────────────────────────────────────────────┐";
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--r-bg);
+    padding: 0 8px;
+    font-size: .65rem;
+    color: var(--r-green-dim);
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+.retro-wrap .nav-container { max-width: 1200px; }
+
+.retro-wrap .logo {
+    font-family: var(--r-display) !important;
+    font-size: .85rem !important;
+    color: var(--r-green) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--r-green) !important;
+    text-shadow: 0 0 8px rgba(57,255,20,.55);
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+.retro-wrap .logo::before { content: "> "; color: var(--r-green-dim); }
+
+.retro-wrap .nav-links a {
+    color: var(--r-text) !important;
+    font-family: var(--r-font);
+    font-size: .85rem;
+    letter-spacing: .5px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    transition: .15s;
+}
+.retro-wrap .nav-links a::before {
+    content: "▸ ";
+    color: var(--r-green-dim);
+}
+.retro-wrap .nav-links a:hover {
+    color: #000 !important;
+    background: var(--r-green);
+    border-color: var(--r-green);
+    box-shadow: 0 0 12px rgba(57,255,20,.5);
+    text-decoration: none;
+}
+.retro-wrap .nav-links a:hover::before { color: #000; }
+.retro-wrap .nav-links a.active {
+    color: var(--r-amber) !important;
+    border-color: var(--r-amber);
+    background: rgba(255,176,0,.08);
+}
+.retro-wrap .nav-links a.active::after { display: none; }
+
+.retro-wrap .fork-btn {
+    background: transparent !important;
+    border: 1px solid var(--r-cyan) !important;
+    color: var(--r-cyan) !important;
+    border-radius: 0 !important;
+    padding: 6px 14px !important;
+    font-family: var(--r-font);
+    font-size: .8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.retro-wrap .fork-btn::before { content: "" !important; }
+.retro-wrap .fork-btn:hover {
+    background: var(--r-cyan) !important;
+    color: #000 !important;
+    box-shadow: 0 0 14px rgba(0,229,255,.6);
+    transform: none !important;
+}
+
+.retro-wrap .theme-toggle,
+.retro-wrap .menu-toggle {
+    background: transparent !important;
+    border: 1px solid var(--r-border) !important;
+    color: var(--r-green) !important;
+    border-radius: 0 !important;
+    width: 38px !important;
+    height: 38px !important;
+}
+.retro-wrap .theme-toggle:hover,
+.retro-wrap .menu-toggle:hover {
+    background: var(--r-green) !important;
+    color: #000 !important;
+    transform: none !important;
+}
+
+/* Mobile menu panel */
+@media (max-width: 768px) {
+    .retro-wrap .nav-links {
+        background: rgba(11, 15, 12, 0.98) !important;
+        border-top: 1px solid var(--r-border) !important;
+        border-bottom: 1px solid var(--r-border) !important;
+        box-shadow: 0 15px 40px rgba(0,0,0,.6) !important;
+        border-radius: 0 !important;
+    }
+    .retro-wrap .nav-links a {
+        border-bottom: 1px dashed rgba(31,143,20,.4) !important;
+    }
+    .retro-wrap .nav-links a:hover {
+        background: rgba(57,255,20,.1) !important;
+        color: var(--r-green) !important;
+        box-shadow: none;
+    }
+}
+
+/* ============================================================
+   HEADER / TERMINAL PROMPT
+   ============================================================ */
+.retro-header {
+    border: 1px solid var(--r-border);
+    background: var(--r-panel);
+    padding: 22px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 0 0 1px #000 inset, 0 0 24px rgba(57,255,20,.08);
+    position: relative;
+}
+.retro-header::before {
+    content: "┌─ TERMINAL ─────────────────────────────────────────────┐";
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--r-bg);
+    padding: 0 8px;
+    font-size: .7rem;
+    color: var(--r-green-dim);
+    letter-spacing: 1px;
+}
+.retro-prompt {
+    color: var(--r-green);
+    font-size: .85rem;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.retro-prompt::after {
+    content: "▋";
+    animation: r-blink 1s steps(2) infinite;
+    margin-left: 2px;
+}
+@keyframes r-blink { 50% { opacity: 0; } }
+
+.retro-name {
+    font-family: var(--r-display);
+    font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+    line-height: 1.5;
+    color: var(--r-green);
+    text-shadow: 0 0 8px rgba(57,255,20,.55), 0 0 20px rgba(57,255,20,.25);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+.retro-role {
+    color: var(--r-amber);
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+.retro-loc {
+    color: var(--r-muted);
+    font-size: .85rem;
+}
+.retro-contact-row {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    margin-top: 14px; font-size: .85rem;
+}
+.retro-contact-row span { color: var(--r-muted); }
+.retro-contact-row a { color: var(--r-cyan); }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.retro-section {
+    border: 1px solid var(--r-border);
+    background: var(--r-panel);
+    margin-bottom: 26px;
+    position: relative;
+}
+.retro-section::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--r-bg);
+    padding: 0 8px;
+    font-size: .7rem;
+    color: var(--r-green-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.retro-section-body { padding: 26px 24px 22px; }
+
+.retro-h {
+    color: var(--r-green);
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    letter-spacing: .5px;
+}
+.retro-h::before { content: "> "; color: var(--r-green-dim); }
+
+/* ============================================================
+   SUMMARY
+   ============================================================ */
+.retro-summary p {
+    color: var(--r-text);
+    font-size: .95rem;
+    margin-bottom: 12px;
+}
+.retro-summary p:last-child { margin-bottom: 0; }
+.retro-summary strong { color: var(--r-green); }
+
+/* ============================================================
+   SKILL TAGS
+   ============================================================ */
+.retro-tag-group { margin-bottom: 16px; }
+.retro-tag-group:last-child { margin-bottom: 0; }
+.retro-tag-label {
+    color: var(--r-amber);
+    font-size: .8rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+.retro-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.retro-tag {
+    border: 1px solid var(--r-green-dim);
+    background: rgba(57,255,20,.05);
+    color: var(--r-text);
+    padding: 4px 10px;
+    font-size: .8rem;
+    transition: .15s;
+}
+.retro-tag:hover {
+    background: var(--r-green);
+    color: #000;
+    box-shadow: 0 0 12px rgba(57,255,20,.6);
+}
+
+/* ============================================================
+   EXPERIENCE ENTRIES
+   ============================================================ */
+.retro-job {
+    border-left: 3px solid var(--r-green-dim);
+    padding: 4px 0 4px 18px;
+    margin-bottom: 26px;
+}
+.retro-job:last-child { margin-bottom: 0; }
+.retro-job-head {
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 6px 16px;
+    margin-bottom: 4px;
+}
+.retro-job-title { color: var(--r-green); font-weight: 600; font-size: .98rem; }
+.retro-job-date { color: var(--r-amber); font-size: .8rem; white-space: nowrap; }
+.retro-job-company { color: var(--r-muted); font-size: .82rem; margin-bottom: 10px; }
+.retro-job ul { list-style: none; padding: 0; margin: 0; }
+.retro-job li {
+    color: var(--r-text);
+    font-size: .9rem;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+}
+.retro-job li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--r-green-dim);
+}
+.retro-job li strong { color: var(--r-green); }
+
+/* ============================================================
+   RESEARCH
+   ============================================================ */
+.retro-research {
+    border-left: 3px solid var(--r-cyan);
+    padding: 4px 0 4px 18px;
+}
+.retro-research .retro-job-title { color: var(--r-cyan); }
+.retro-research li::before { color: var(--r-cyan); }
+
+/* ============================================================
+   EDUCATION / CERTS
+   ============================================================ */
+.retro-edu-row {
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 6px 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(31,143,20,.4);
+}
+.retro-edu-row:last-child { border-bottom: none; }
+.retro-edu-title { color: var(--r-green); font-size: .95rem; }
+.retro-edu-school { color: var(--r-muted); font-size: .82rem; }
+.retro-edu-date { color: var(--r-amber); font-size: .8rem; white-space: nowrap; }
+
+.retro-cert {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(31,143,20,.4);
+}
+.retro-cert:last-child { border-bottom: none; }
+.retro-cert-icon { color: var(--r-amber); font-size: .9rem; margin-top: 2px; }
+.retro-cert-title { color: var(--r-text); font-size: .92rem; }
+.retro-cert-sub { color: var(--r-muted); font-size: .8rem; }
+
+/* ============================================================
+   LANGUAGES
+   ============================================================ */
+.retro-lang-tags .retro-tag { border-color: var(--r-cyan); color: var(--r-cyan); }
+.retro-lang-tags .retro-tag:hover { background: var(--r-cyan); color: #000; }
+
+/* ============================================================
+   PUBLICATIONS
+   ============================================================ */
+.retro-pub-box { text-align: center; padding: 8px 0; }
+.retro-pub-box p { color: var(--r-muted); font-size: .9rem; margin-bottom: 16px; }
+.retro-btn {
+    display: inline-block;
+    border: 1px solid var(--r-green);
+    color: var(--r-green);
+    padding: 10px 22px;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .15s;
+    background: transparent;
+}
+.retro-btn:hover {
+    background: var(--r-green);
+    color: #000;
+    box-shadow: 0 0 18px rgba(57,255,20,.6);
+    text-decoration: none;
+}
+
+/* ============================================================
+   SCHOLARSHIP
+   ============================================================ */
+.retro-scholar {
+    border-left: 3px solid var(--r-amber);
+    padding: 4px 0 4px 18px;
+    margin-bottom: 16px;
+}
+.retro-scholar:last-child { margin-bottom: 0; }
+.retro-scholar-title { color: var(--r-amber); font-size: .95rem; }
+.retro-scholar-sub { color: var(--r-muted); font-size: .82rem; }
+
+/* ============================================================
+   COLLABORATION CTA
+   ============================================================ */
+.retro-cta {
+    border: 1px solid var(--r-amber);
+    background: linear-gradient(180deg, rgba(255,176,0,.06), transparent);
+    padding: 26px 24px;
+    text-align: center;
+    margin-bottom: 26px;
+    position: relative;
+}
+.retro-cta::before {
+    content: "┌─ COLLABORATION ────────────────────────────────────────┐";
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--r-bg);
+    padding: 0 8px;
+    font-size: .7rem;
+    color: var(--r-amber);
+    letter-spacing: 1px;
+}
+.retro-cta h3 { color: var(--r-amber); font-size: 1.05rem; margin-bottom: 12px; }
+.retro-cta p { color: var(--r-text); font-size: .9rem; margin-bottom: 16px; }
+.retro-cta .email {
+    color: var(--r-green);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(57,255,20,.5);
+}
+
+/* ============================================================
+   BACK BUTTON
+   ============================================================ */
+.retro-back { text-align: center; margin-top: 30px; }
+.retro-back a {
+    display: inline-block;
+    border: 1px solid var(--r-border);
+    color: var(--r-text);
+    padding: 10px 22px;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    transition: .15s;
+}
+.retro-back a:hover {
+    background: var(--r-green);
+    color: #000;
+    text-decoration: none;
+    box-shadow: 0 0 18px rgba(57,255,20,.5);
+}
+
+/* ============================================================
+   BOOKS (retro restyle of books.css classes)
+   ============================================================ */
+.retro-wrap .page-title {
+    font-family: var(--r-display);
+    font-size: clamp(1rem, 2.4vw, 1.4rem) !important;
+    color: var(--r-green) !important;
+    text-shadow: 0 0 8px rgba(57,255,20,.55);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+.retro-wrap .page-subtitle {
+    color: var(--r-muted) !important;
+    font-family: var(--r-font);
+    font-size: .9rem !important;
+    margin-bottom: 34px !important;
+}
+.retro-wrap .books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+.retro-wrap .book-card {
+    background: var(--r-panel) !important;
+    border: 1px solid var(--r-border) !important;
+    border-radius: 0 !important;
+    transition: .15s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+.retro-wrap .book-card::before {
+    content: "┌─ BOOK ─┐";
+    position: absolute;
+    top: -10px; left: 12px;
+    background: var(--r-bg);
+    padding: 0 6px;
+    font-size: .62rem;
+    color: var(--r-green-dim);
+    letter-spacing: 1px;
+}
+.retro-wrap .book-card:hover {
+    transform: none !important;
+    border-color: var(--r-green) !important;
+    box-shadow: 0 0 22px rgba(57,255,20,.25);
+}
+.retro-wrap .book-cover {
+    height: 280px;
+    background: #050806 !important;
+    border-bottom: 1px dashed rgba(31,143,20,.4);
+}
+.retro-wrap .book-image {
+    filter: sepia(.3) hue-rotate(60deg) saturate(1.4) contrast(1.05);
+    transition: filter .2s;
+}
+.retro-wrap .book-card:hover .book-image {
+    filter: none;
+    transform: none;
+}
+.retro-wrap .book-info { padding: 18px 16px; }
+.retro-wrap .book-title {
+    font-family: var(--r-display);
+    font-size: .8rem !important;
+    color: var(--r-green) !important;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+.retro-wrap .book-type {
+    color: var(--r-amber) !important;
+    background: transparent !important;
+    border: 1px solid var(--r-amber);
+    border-radius: 0 !important;
+    font-size: .72rem !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px !important;
+}
+.retro-wrap .book-isbn {
+    background: #050806 !important;
+    border: 1px dashed var(--r-border) !important;
+    border-radius: 0 !important;
+    padding: 8px 10px !important;
+}
+.retro-wrap .book-isbn i { color: var(--r-green) !important; }
+.retro-wrap .book-isbn span {
+    color: var(--r-text) !important;
+    font-family: var(--r-font) !important;
+    font-size: .8rem !important;
+}
+.retro-wrap .book-link {
+    color: var(--r-cyan) !important;
+    font-size: .8rem !important;
+    letter-spacing: .5px;
+}
+.retro-wrap .book-link:hover {
+    color: #000 !important;
+    background: var(--r-cyan);
+    gap: 8px !important;
+    padding: 6px 10px;
+}
+.retro-wrap .back-section {
+    border-top: 1px dashed var(--r-border) !important;
+    padding-top: 30px !important;
+}
+.retro-wrap .back-button {
+    background: transparent !important;
+    border: 1px solid var(--r-border) !important;
+    border-radius: 0 !important;
+    color: var(--r-text) !important;
+    font-family: var(--r-font);
+    font-size: .85rem;
+    letter-spacing: 1px;
+}
+.retro-wrap .back-button:hover {
+    background: var(--r-green) !important;
+    color: #000 !important;
+    border-color: var(--r-green) !important;
+    box-shadow: 0 0 18px rgba(57,255,20,.5);
+}
+
+/* ============================================================
+   PHD page helpers (retro restyle of phd.css classes)
+   ============================================================ */
+.retro-wrap .info-box,
+.retro-wrap .disciplines {
+    background: var(--r-panel) !important;
+    border: 1px solid var(--r-border) !important;
+    border-radius: 0 !important;
+    padding: 22px !important;
+    margin-bottom: 22px;
+}
+.retro-wrap .info-box h3,
+.retro-wrap .disciplines h2 {
+    color: var(--r-green) !important;
+    font-size: .95rem !important;
+    letter-spacing: .5px;
+}
+.retro-wrap .info-box h3 i,
+.retro-wrap .disciplines h2 i { color: var(--r-amber) !important; }
+.retro-wrap .info-box p { color: var(--r-text) !important; font-size: .92rem; }
+.retro-wrap .discipline-item {
+    border-left: 3px solid var(--r-cyan) !important;
+    color: var(--r-text) !important;
+    font-size: .9rem;
+}
+.retro-wrap .discipline-item strong { color: var(--r-cyan) !important; }
+.retro-wrap .back-link { border-top: 1px dashed var(--r-border) !important; }
+.retro-wrap .back-link .btn {
+    background: transparent !important;
+    border: 1px solid var(--r-border) !important;
+    border-radius: 0 !important;
+    color: var(--r-text) !important;
+    font-family: var(--r-font);
+    font-size: .85rem;
+    letter-spacing: 1px;
+}
+.retro-wrap .back-link .btn:hover {
+    background: var(--r-green) !important;
+    color: #000 !important;
+    border-color: var(--r-green) !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 992px) {
+    .retro-wrap .books-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .retro-wrap .books-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 640px) {
+    .retro-wrap { padding: 70px 0 40px; }
+    .retro-header, .retro-section-body, .retro-cta { padding: 20px 16px; }
+    .retro-name { letter-spacing: 0; }
+    .retro-job-head, .retro-edu-row { flex-direction: column; }
+}
