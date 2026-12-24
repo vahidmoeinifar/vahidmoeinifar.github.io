@@ -1,11 +1,11 @@
 ---
 layout: default
-title: PhD Research & C++ / Qt Development
+title: C++ / Qt Developer & PhD Researcher
 description: "C++17 and Qt Quick developer with 3+ years of professional experience. PhD researcher at AGH University working on Group Decision Support Systems with a C++ core engine, Qt UI and Python simulation tools on LUMI supercomputer."
 keywords: "C++ developer, Qt Quick, QML, C++17, PhD computer science, decision support systems, AGH University, LUMI supercomputer, HPC"
 og_image: "/assets/images/profile2.png"
 head: |
-    <!-- Schema.org markup for Person + ScholarlyArticle -->
+    <!-- Schema.org markup for Person -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -23,167 +23,501 @@ head: |
         ]
     }
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 ---
 
-<!-- Your existing content -->
-    <link rel="stylesheet" href="{{ '/books.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/books.css' | relative_url }}">
 
-<section class="section">
-    <div class="container">
-        <!-- Title -->
-        <h1 style="text-align: center; margin-bottom: 10px;">C++ / Qt Developer & PhD Researcher</h1>
-        <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">
-            AGH University of Science and Technology · Kraków, Poland
-        </p>
+<style>
+/* ============================================================
+   RETRO THEME — scoped under .retro-wrap
+   ============================================================ */
+.retro-wrap {
+    --r-bg:        #0b0f0c;
+    --r-bg-2:      #111a13;
+    --r-panel:     #0f1710;
+    --r-green:     #39ff14;
+    --r-green-dim: #1f8f14;
+    --r-amber:     #ffb000;
+    --r-cyan:      #00e5ff;
+    --r-red:       #ff3b3b;
+    --r-text:      #c8ffc8;
+    --r-muted:     #6f9b6f;
+    --r-border:    #1f8f14;
+    --r-font:      'IBM Plex Mono', 'Fira Code', ui-monospace, monospace;
+    --r-display:   'Press Start 2P', 'IBM Plex Mono', monospace;
 
-        <!-- Summary / Terminal-style intro -->
-        <div style="max-width: 800px; margin: 0 auto 40px auto; background: var(--bg-secondary); padding: 25px; border-radius: 10px; border-left: 4px solid var(--accent-primary);">
-            <h3 style="color: var(--accent-primary); margin-bottom: 15px;">
-                <i class="fas fa-terminal"></i> Summary
-            </h3>
-            <p style="color: var(--text-secondary); line-height: 1.6;">
-                C++ and Qt Quick developer with <strong>3+ years of professional experience</strong> building desktop and embedded-style applications with C++17, QML and SQLite — and 7+ years in software development overall (also C# and ASP.NET). I connect QML interfaces to C++ logic, write unit tests with GoogleTest, and work with CMake and Git on Windows and Linux.
-            </p>
-            <p style="color: var(--text-secondary); line-height: 1.6; margin-top: 10px;">
-                MSc in Computer Engineering. PhD student at AGH University of Krakow, with <strong>all coursework completed</strong> and available full time.
-            </p>
-        </div>
+    background:
+        radial-gradient(ellipse at top, #122016 0%, var(--r-bg) 60%),
+        var(--r-bg);
+    color: var(--r-text);
+    font-family: var(--r-font);
+    line-height: 1.65;
+    padding: 90px 0 60px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
 
-        <!-- Main Info -->
-        <div style="max-width: 800px; margin: 0 auto;">
+/* CRT scanlines + vignette overlay */
+.retro-wrap::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0) 0px,
+            rgba(0,0,0,0) 2px,
+            rgba(0,0,0,0.18) 3px,
+            rgba(0,0,0,0) 4px
+        );
+    mix-blend-mode: multiply;
+    opacity: .55;
+}
+.retro-wrap::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    background: radial-gradient(ellipse at center,
+        rgba(0,0,0,0) 55%,
+        rgba(0,0,0,0.55) 100%);
+}
 
-            <!-- Core Skills -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-code"></i> Core Skills
-                </h3>
+.retro-wrap a { color: var(--r-cyan); text-decoration: none; }
+.retro-wrap a:hover { color: var(--r-amber); text-decoration: underline; }
 
-                <div class="skill-categories">
-                    <div class="category">
-                        <h4><i class="fas fa-laptop-code"></i> Languages &amp; UI</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">C++ (C++14/17)</span>
-                            <span class="skill-tag">Qt</span>
-                            <span class="skill-tag">Qt Quick</span>
-                            <span class="skill-tag">QML</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">C#</span>
-                            <span class="skill-tag">SQL</span>
-                        </div>
+.retro-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* ---------- Header / terminal prompt ---------- */
+.retro-header {
+    border: 1px solid var(--r-border);
+    background: var(--r-panel);
+    padding: 22px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 0 0 1px #000 inset, 0 0 24px rgba(57,255,20,.08);
+    position: relative;
+}
+.retro-header::before {
+    content: "┌─ TERMINAL ─────────────────────────────────────────────┐";
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--r-bg);
+    padding: 0 8px;
+    font-size: .7rem;
+    color: var(--r-green-dim);
+    letter-spacing: 1px;
+}
+.retro-prompt {
+    color: var(--r-green);
+    font-size: .85rem;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.retro-prompt::after {
+    content: "▋";
+    animation: r-blink 1s steps(2) infinite;
+    margin-left: 2px;
+}
+@keyframes r-blink { 50% { opacity: 0; } }
+
+.retro-name {
+    font-family: var(--r-display);
+    font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+    line-height: 1.5;
+    color: var(--r-green);
+    text-shadow: 0 0 8px rgba(57,255,20,.55), 0 0 20px rgba(57,255,20,.25);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+.retro-role {
+    color: var(--r-amber);
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+.retro-loc {
+    color: var(--r-muted);
+    font-size: .85rem;
+}
+.retro-contact-row {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    margin-top: 14px; font-size: .85rem;
+}
+.retro-contact-row span { color: var(--r-muted); }
+.retro-contact-row a { color: var(--r-cyan); }
+
+/* ---------- Sections ---------- */
+.retro-section {
+    border: 1px solid var(--r-border);
+    background: var(--r-panel);
+    margin-bottom: 26px;
+    position: relative;
+}
+.retro-section::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--r-bg);
+    padding: 0 8px;
+    font-size: .7rem;
+    color: var(--r-green-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.retro-section-body { padding: 26px 24px 22px; }
+
+.retro-h {
+    color: var(--r-green);
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    letter-spacing: .5px;
+}
+.retro-h::before { content: "> "; color: var(--r-green-dim); }
+
+/* ---------- Summary ---------- */
+.retro-summary p {
+    color: var(--r-text);
+    font-size: .95rem;
+    margin-bottom: 12px;
+}
+.retro-summary p:last-child { margin-bottom: 0; }
+.retro-summary strong { color: var(--r-green); }
+
+/* ---------- Skills as tag grid ---------- */
+.retro-tag-group { margin-bottom: 16px; }
+.retro-tag-group:last-child { margin-bottom: 0; }
+.retro-tag-label {
+    color: var(--r-amber);
+    font-size: .8rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+.retro-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.retro-tag {
+    border: 1px solid var(--r-green-dim);
+    background: rgba(57,255,20,.05);
+    color: var(--r-text);
+    padding: 4px 10px;
+    font-size: .8rem;
+    transition: .15s;
+}
+.retro-tag:hover {
+    background: var(--r-green);
+    color: #000;
+    box-shadow: 0 0 12px rgba(57,255,20,.6);
+}
+
+/* ---------- Experience entries ---------- */
+.retro-job {
+    border-left: 3px solid var(--r-green-dim);
+    padding: 4px 0 4px 18px;
+    margin-bottom: 26px;
+}
+.retro-job:last-child { margin-bottom: 0; }
+.retro-job-head {
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 6px 16px;
+    margin-bottom: 4px;
+}
+.retro-job-title { color: var(--r-green); font-weight: 600; font-size: .98rem; }
+.retro-job-date { color: var(--r-amber); font-size: .8rem; white-space: nowrap; }
+.retro-job-company { color: var(--r-muted); font-size: .82rem; margin-bottom: 10px; }
+.retro-job ul { list-style: none; padding: 0; margin: 0; }
+.retro-job li {
+    color: var(--r-text);
+    font-size: .9rem;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+}
+.retro-job li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--r-green-dim);
+}
+.retro-job li strong { color: var(--r-green); }
+
+/* ---------- Research ---------- */
+.retro-research {
+    border-left: 3px solid var(--r-cyan);
+    padding: 4px 0 4px 18px;
+}
+.retro-research .retro-job-title { color: var(--r-cyan); }
+.retro-research li::before { color: var(--r-cyan); }
+
+/* ---------- Education / certs ---------- */
+.retro-edu-row {
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 6px 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(31,143,20,.4);
+}
+.retro-edu-row:last-child { border-bottom: none; }
+.retro-edu-title { color: var(--r-green); font-size: .95rem; }
+.retro-edu-school { color: var(--r-muted); font-size: .82rem; }
+.retro-edu-date { color: var(--r-amber); font-size: .8rem; white-space: nowrap; }
+
+.retro-cert {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(31,143,20,.4);
+}
+.retro-cert:last-child { border-bottom: none; }
+.retro-cert-icon { color: var(--r-amber); font-size: .9rem; margin-top: 2px; }
+.retro-cert-title { color: var(--r-text); font-size: .92rem; }
+.retro-cert-sub { color: var(--r-muted); font-size: .8rem; }
+
+/* ---------- Languages ---------- */
+.retro-lang-tags .retro-tag { border-color: var(--r-cyan); color: var(--r-cyan); }
+.retro-lang-tags .retro-tag:hover { background: var(--r-cyan); color: #000; }
+
+/* ---------- Publications ---------- */
+.retro-pub-box {
+    text-align: center;
+    padding: 8px 0;
+}
+.retro-pub-box p { color: var(--r-muted); font-size: .9rem; margin-bottom: 16px; }
+.retro-btn {
+    display: inline-block;
+    border: 1px solid var(--r-green);
+    color: var(--r-green);
+    padding: 10px 22px;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .15s;
+    background: transparent;
+}
+.retro-btn:hover {
+    background: var(--r-green);
+    color: #000;
+    box-shadow: 0 0 18px rgba(57,255,20,.6);
+    text-decoration: none;
+}
+
+/* ---------- Scholarship ---------- */
+.retro-scholar {
+    border-left: 3px solid var(--r-amber);
+    padding: 4px 0 4px 18px;
+    margin-bottom: 16px;
+}
+.retro-scholar:last-child { margin-bottom: 0; }
+.retro-scholar-title { color: var(--r-amber); font-size: .95rem; }
+.retro-scholar-sub { color: var(--r-muted); font-size: .82rem; }
+
+/* ---------- Collaboration CTA ---------- */
+.retro-cta {
+    border: 1px solid var(--r-amber);
+    background: linear-gradient(180deg, rgba(255,176,0,.06), transparent);
+    padding: 26px 24px;
+    text-align: center;
+    margin-bottom: 26px;
+    position: relative;
+}
+.retro-cta::before {
+    content: "┌─ COLLABORATION ────────────────────────────────────────┐";
+    position: absolute;
+    top: -10px; left: 16px;
+    background: var(--r-bg);
+    padding: 0 8px;
+    font-size: .7rem;
+    color: var(--r-amber);
+    letter-spacing: 1px;
+}
+.retro-cta h3 { color: var(--r-amber); font-size: 1.05rem; margin-bottom: 12px; }
+.retro-cta p { color: var(--r-text); font-size: .9rem; margin-bottom: 16px; }
+.retro-cta .email {
+    color: var(--r-green);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(57,255,20,.5);
+}
+
+/* ---------- Back button ---------- */
+.retro-back {
+    text-align: center;
+    margin-top: 30px;
+}
+.retro-back a {
+    display: inline-block;
+    border: 1px solid var(--r-border);
+    color: var(--r-text);
+    padding: 10px 22px;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    transition: .15s;
+}
+.retro-back a:hover {
+    background: var(--r-green);
+    color: #000;
+    text-decoration: none;
+    box-shadow: 0 0 18px rgba(57,255,20,.5);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .retro-wrap { padding: 70px 0 40px; }
+    .retro-header, .retro-section-body, .retro-cta { padding: 20px 16px; }
+    .retro-name { letter-spacing: 0; }
+    .retro-job-head, .retro-edu-row { flex-direction: column; }
+}
+</style>
+
+<div class="retro-wrap">
+    <div class="retro-container">
+
+        <!-- ================= HEADER ================= -->
+        <header class="retro-header">
+            <div class="retro-prompt">vahid@agh:~$ whoami</div>
+            <h1 class="retro-name">VAHID MOEINIFAR</h1>
+            <div class="retro-role">C++ Software Engineer · Modern C++ &amp; Qt Quick</div>
+            <div class="retro-loc">Kraków, Poland · AGH University of Science and Technology</div>
+            <div class="retro-contact-row">
+                <span>tel:</span><a href="tel:+48517186674">+48 517 186 674</a>
+                <span>mail:</span><a href="mailto:va.moeinifar@gmail.com">va.moeinifar@gmail.com</a>
+                <span>web:</span><a href="https://vahidmoeinifar.github.io" target="_blank" rel="noopener">vahidmoeinifar.github.io</a>
+                <span>gh:</span><a href="https://github.com/vahidmoeinifar" target="_blank" rel="noopener">github.com/vahidmoeinifar</a>
+            </div>
+        </header>
+
+        <!-- ================= SUMMARY ================= -->
+        <section class="retro-section" data-label="SUMMARY">
+            <div class="retro-section-body retro-summary">
+                <p>
+                    C++ and Qt Quick developer with <strong>3+ years of professional experience</strong> building desktop and
+                    embedded-style applications with C++17, QML and SQLite — and <strong>7+ years in software development</strong>
+                    overall (also C# and ASP.NET). I connect QML interfaces to C++ logic, write unit tests with GoogleTest, and work
+                    with CMake and Git on Windows and Linux.
+                </p>
+                <p>
+                    MSc in Computer Engineering. PhD student at AGH University of Krakow, with <strong>all coursework completed</strong>
+                    and available full time.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= CORE SKILLS ================= -->
+        <section class="retro-section" data-label="CORE SKILLS">
+            <div class="retro-section-body">
+                <div class="retro-tag-group">
+                    <div class="retro-tag-label">LANGUAGES &amp; UI</div>
+                    <div class="retro-tags">
+                        <span class="retro-tag">C++ (C++14/17)</span>
+                        <span class="retro-tag">Qt</span>
+                        <span class="retro-tag">Qt Quick</span>
+                        <span class="retro-tag">QML</span>
+                        <span class="retro-tag">Python</span>
+                        <span class="retro-tag">C#</span>
+                        <span class="retro-tag">SQL</span>
                     </div>
-
-                    <div class="category">
-                        <h4><i class="fas fa-sitemap"></i> Architecture &amp; Data</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Model-View architecture</span>
-                            <span class="skill-tag">State management</span>
-                            <span class="skill-tag">JSON</span>
-                            <span class="skill-tag">XML</span>
-                            <span class="skill-tag">MSSQL</span>
-                            <span class="skill-tag">SQLite</span>
-                        </div>
+                </div>
+                <div class="retro-tag-group">
+                    <div class="retro-tag-label">ARCHITECTURE &amp; DATA</div>
+                    <div class="retro-tags">
+                        <span class="retro-tag">Model-View architecture</span>
+                        <span class="retro-tag">State management</span>
+                        <span class="retro-tag">JSON</span>
+                        <span class="retro-tag">XML</span>
+                        <span class="retro-tag">MSSQL</span>
+                        <span class="retro-tag">SQLite</span>
                     </div>
-
-                    <div class="category">
-                        <h4><i class="fas fa-server"></i> Systems &amp; Tooling</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Linux</span>
-                            <span class="skill-tag">CLI</span>
-                            <span class="skill-tag">SLURM / HPC</span>
-                            <span class="skill-tag">CMake</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">GitHub</span>
-                            <span class="skill-tag">CI pipelines</span>
-                            <span class="skill-tag">Visual Studio</span>
-                        </div>
+                </div>
+                <div class="retro-tag-group">
+                    <div class="retro-tag-label">SYSTEMS &amp; TOOLING</div>
+                    <div class="retro-tags">
+                        <span class="retro-tag">Linux</span>
+                        <span class="retro-tag">CLI</span>
+                        <span class="retro-tag">SLURM / HPC</span>
+                        <span class="retro-tag">CMake</span>
+                        <span class="retro-tag">Git</span>
+                        <span class="retro-tag">GitHub</span>
+                        <span class="retro-tag">CI pipelines</span>
+                        <span class="retro-tag">Visual Studio</span>
                     </div>
-
-                    <div class="category">
-                        <h4><i class="fas fa-vial"></i> Quality &amp; AI</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">GoogleTest</span>
-                            <span class="skill-tag">Unit testing</span>
-                            <span class="skill-tag">Production debugging</span>
-                            <span class="skill-tag">AI-assisted workflows (Claude)</span>
-                        </div>
+                </div>
+                <div class="retro-tag-group">
+                    <div class="retro-tag-label">QUALITY &amp; AI</div>
+                    <div class="retro-tags">
+                        <span class="retro-tag">GoogleTest</span>
+                        <span class="retro-tag">Unit testing</span>
+                        <span class="retro-tag">Production debugging</span>
+                        <span class="retro-tag">AI-assisted workflows (Claude)</span>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Professional Experience -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-briefcase"></i> Professional Experience
-                </h3>
+        <!-- ================= EXPERIENCE ================= -->
+        <section class="retro-section" data-label="PROFESSIONAL EXPERIENCE">
+            <div class="retro-section-body">
 
-                <div style="display: flex; flex-direction: column; gap: 20px;">
-
-                    <!-- Besmaklab -->
-                    <div style="background: var(--bg-secondary); padding: 20px; border-radius: 10px; border-left: 3px solid var(--accent-primary);">
-                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                            <div>
-                                <strong style="color: var(--text-primary); font-size: 1.05rem;">Software Developer (C++ / Qt)</strong><br>
-                                <span style="color: var(--text-muted); font-size: 0.9rem;">Besmaklab · Ankara, Türkiye</span>
-                            </div>
-                            <span style="color: var(--accent-primary); font-weight: 500; font-size: 0.9rem;">03-2022 – 01-2025</span>
-                        </div>
-                        <ul style="color: var(--text-secondary); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
-                            <li>Built the <strong>Sequencer</strong> feature for the Material Testing Application in QML and C++ — lets users add, edit and reorder test commands on a timeline.</li>
-                            <li>Connected QML interfaces to C++ logic using signals, slots and exposed C++ functions.</li>
-                            <li>Designed and developed a <strong>Universal GUI</strong> on my own, from first design to finished application.</li>
-                            <li>Added SQLite storage to Qt Quick applications for user data, and used JSON for configuration and app settings.</li>
-                            <li>Tested features, fixed bugs, and worked in a team using GitHub for version control and code review.</li>
-                            <li>Wrote the documentation website in Docusaurus.</li>
-                        </ul>
+                <div class="retro-job">
+                    <div class="retro-job-head">
+                        <div class="retro-job-title">Software Developer (C++ / Qt)</div>
+                        <div class="retro-job-date">03-2022 → 01-2025</div>
                     </div>
-
-                    <!-- Parkness -->
-                    <div style="background: var(--bg-secondary); padding: 20px; border-radius: 10px; border-left: 3px solid var(--accent-secondary);">
-                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                            <div>
-                                <strong style="color: var(--text-primary); font-size: 1.05rem;">Software Engineer</strong><br>
-                                <span style="color: var(--text-muted); font-size: 0.9rem;">Parkness Consultant · Ankara, Türkiye</span>
-                            </div>
-                            <span style="color: var(--accent-secondary); font-weight: 500; font-size: 0.9rem;">02-2018 – 03-2022</span>
-                        </div>
-                        <ul style="color: var(--text-secondary); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
-                            <li>Developed C++ backend logic for customer applications and connected it to Qt/QML interfaces.</li>
-                            <li>Built internal tools in C#, ASP.NET and SQL, including the database design.</li>
-                            <li>Set up and maintained development and deployment environments, and fixed problems when they appeared.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Singer Rose -->
-                    <div style="background: var(--bg-secondary); padding: 20px; border-radius: 10px; border-left: 3px solid var(--border-color);">
-                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                            <div>
-                                <strong style="color: var(--text-primary); font-size: 1.05rem;">Web Application Developer</strong><br>
-                                <span style="color: var(--text-muted); font-size: 0.9rem;">Singer Rose · Shiraz, Iran</span>
-                            </div>
-                            <span style="color: var(--text-muted); font-weight: 500; font-size: 0.9rem;">2012 – 2016</span>
-                        </div>
-                        <ul style="color: var(--text-secondary); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
-                            <li>Led and delivered several web projects with ASP.NET MVC, jQuery and MS SQL.</li>
-                        </ul>
-                    </div>
+                    <div class="retro-job-company">Besmaklab · Ankara, Türkiye</div>
+                    <ul>
+                        <li>Built the <strong>Sequencer</strong> feature for the Material Testing Application in QML and C++ — lets users add, edit and reorder test commands on a timeline.</li>
+                        <li>Connected QML interfaces to C++ logic using signals, slots and exposed C++ functions.</li>
+                        <li>Designed and developed a <strong>Universal GUI</strong> on my own, from first design to finished application.</li>
+                        <li>Added SQLite storage to Qt Quick applications for user data, and used JSON for configuration and app settings.</li>
+                        <li>Tested features, fixed bugs, and worked in a team using GitHub for version control and code review.</li>
+                        <li>Wrote the documentation website in Docusaurus.</li>
+                    </ul>
                 </div>
-            </div>
 
-            <!-- Research & Technical Projects -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-flask"></i> Research &amp; Technical Projects
-                </h3>
-
-                <div style="background: var(--bg-secondary); padding: 25px; border-radius: 10px; border-left: 3px solid var(--accent-primary);">
-                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-                        <div>
-                            <strong style="color: var(--text-primary); font-size: 1.05rem;">PhD Researcher, Computer Science</strong><br>
-                            <span style="color: var(--text-muted); font-size: 0.9rem;">AGH University of Krakow</span>
-                        </div>
-                        <span style="color: var(--accent-primary); font-weight: 500; font-size: 0.9rem;">2025 – present</span>
+                <div class="retro-job">
+                    <div class="retro-job-head">
+                        <div class="retro-job-title">Software Engineer</div>
+                        <div class="retro-job-date">02-2018 → 03-2022</div>
                     </div>
-                    <ul style="color: var(--text-secondary); line-height: 1.7; padding-left: 20px; font-size: 0.95rem;">
+                    <div class="retro-job-company">Parkness Consultant · Ankara, Türkiye</div>
+                    <ul>
+                        <li>Developed C++ backend logic for customer applications and connected it to Qt/QML interfaces.</li>
+                        <li>Built internal tools in C#, ASP.NET and SQL, including the database design.</li>
+                        <li>Set up and maintained development and deployment environments, and fixed problems when they appeared.</li>
+                    </ul>
+                </div>
+
+                <div class="retro-job">
+                    <div class="retro-job-head">
+                        <div class="retro-job-title">Web Application Developer</div>
+                        <div class="retro-job-date">2012 → 2016</div>
+                    </div>
+                    <div class="retro-job-company">Singer Rose · Shiraz, Iran</div>
+                    <ul>
+                        <li>Led and delivered several web projects with ASP.NET MVC, jQuery and MS SQL.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= RESEARCH ================= -->
+        <section class="retro-section" data-label="RESEARCH &amp; TECHNICAL PROJECTS">
+            <div class="retro-section-body">
+                <div class="retro-research">
+                    <div class="retro-job-head">
+                        <div class="retro-job-title">PhD Researcher, Computer Science</div>
+                        <div class="retro-job-date">2025 → present</div>
+                    </div>
+                    <div class="retro-job-company">AGH University of Krakow</div>
+                    <ul>
                         <li>Building a modular research system with a <strong>C++ core engine</strong>, a <strong>Qt user interface</strong> and <strong>Python</strong> components.</li>
                         <li>Running large simulations on the <strong>LUMI supercomputer</strong> and PL-Grid with SLURM on Linux.</li>
                         <li>Wrote Python tools that automate test runs, evaluation and reporting. Results are saved step by step as JSON, so no work is lost.</li>
@@ -191,166 +525,102 @@ head: |
                     </ul>
                 </div>
             </div>
+        </section>
 
-            <!-- Education -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-graduation-cap"></i> Education
-                </h3>
-
-                <div style="display: flex; flex-direction: column; gap: 15px;">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
-                        <div>
-                            <strong style="color: var(--text-primary);">PhD in Computer Science</strong><br>
-                            <span style="color: var(--text-muted); font-size: 0.95rem;">AGH University of Krakow, Poland</span>
-                        </div>
-                        <span style="color: var(--accent-primary); font-weight: 500;">2025 – present</span>
+        <!-- ================= EDUCATION ================= -->
+        <section class="retro-section" data-label="EDUCATION">
+            <div class="retro-section-body">
+                <div class="retro-edu-row">
+                    <div>
+                        <div class="retro-edu-title">PhD in Computer Science</div>
+                        <div class="retro-edu-school">AGH University of Krakow, Poland</div>
                     </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);">
-                        <div>
-                            <strong style="color: var(--text-primary);">MSc in Computer Engineering</strong><br>
-                            <span style="color: var(--text-muted); font-size: 0.95rem;">Ankara University, Türkiye</span>
-                        </div>
+                    <div class="retro-edu-date">2025 → present</div>
+                </div>
+                <div class="retro-edu-row">
+                    <div>
+                        <div class="retro-edu-title">MSc in Computer Engineering</div>
+                        <div class="retro-edu-school">Ankara University, Türkiye</div>
                     </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
-                        <div>
-                            <strong style="color: var(--text-primary);">BSc in Computer Engineering</strong><br>
-                            <span style="color: var(--text-muted); font-size: 0.95rem;">Shahid Bahonar University, Shiraz, Iran</span>
-                        </div>
+                </div>
+                <div class="retro-edu-row">
+                    <div>
+                        <div class="retro-edu-title">BSc in Computer Engineering</div>
+                        <div class="retro-edu-school">Shahid Bahonar University, Shiraz, Iran</div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Certifications -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-certificate"></i> Certifications
-                </h3>
-
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <div style="display: flex; align-items: flex-start; gap: 15px; padding: 15px; background: var(--bg-secondary); border-radius: 10px;">
-                        <i class="fas fa-server" style="color: var(--accent-primary); margin-top: 3px;"></i>
-                        <div>
-                            <strong style="color: var(--text-primary); display: block; margin-bottom: 3px;">HPC Summer School</strong>
-                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Linux, supercomputer basics, scalability</span>
-                        </div>
+        <!-- ================= CERTIFICATIONS ================= -->
+        <section class="retro-section" data-label="CERTIFICATIONS">
+            <div class="retro-section-body">
+                <div class="retro-cert">
+                    <div class="retro-cert-icon">[#]</div>
+                    <div>
+                        <div class="retro-cert-title">HPC Summer School</div>
+                        <div class="retro-cert-sub">Linux, supercomputer basics, scalability</div>
                     </div>
-
-                    <div style="display: flex; align-items: flex-start; gap: 15px; padding: 15px; background: var(--bg-secondary); border-radius: 10px;">
-                        <i class="fas fa-code" style="color: var(--accent-primary); margin-top: 3px;"></i>
-                        <div>
-                            <strong style="color: var(--text-primary); display: block; margin-bottom: 3px;">Qt Core Intermediate</strong>
-                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Udemy</span>
-                        </div>
+                </div>
+                <div class="retro-cert">
+                    <div class="retro-cert-icon">[#]</div>
+                    <div>
+                        <div class="retro-cert-title">Qt Core Intermediate</div>
+                        <div class="retro-cert-sub">Udemy</div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Languages -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-language"></i> Languages
-                </h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">English — C1</span>
-                    <span class="skill-tag">Polish — A1</span>
-                    <span class="skill-tag">Persian — Native</span>
-                    <span class="skill-tag">Turkish — Native</span>
+        <!-- ================= LANGUAGES ================= -->
+        <section class="retro-section" data-label="LANGUAGES">
+            <div class="retro-section-body">
+                <div class="retro-tags retro-lang-tags">
+                    <span class="retro-tag">English — C1</span>
+                    <span class="retro-tag">Polish — A1</span>
+                    <span class="retro-tag">Persian — Native</span>
+                    <span class="retro-tag">Turkish — Native</span>
                 </div>
             </div>
+        </section>
 
-            <!-- Academic Publications -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-file-alt"></i> Academic Publications
-                </h3>
-
-                <div style="background: var(--bg-secondary); padding: 25px; border-radius: 10px; text-align: center;">
-                    <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--accent-primary); margin-bottom: 15px;"></i>
-                    <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6;">
-                        For a complete and up-to-date list of my publications, please visit my Google Scholar profile.
-                    </p>
-                    <a href="https://scholar.google.com/citations?user=Te2QzJkAAAAJ&hl=en" target="_blank" rel="noopener" style="
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 8px;
-                        background: var(--accent-primary);
-                        color: #fff;
-                        text-decoration: none;
-                        padding: 12px 24px;
-                        border-radius: 5px;
-                        font-weight: 500;
-                        transition: opacity 0.3s ease;
-                    " onmouseover="this.style.opacity='0.85';" onmouseout="this.style.opacity='1';">
-                        <i class="fas fa-external-link-alt"></i> View Google Scholar Profile
+        <!-- ================= PUBLICATIONS ================= -->
+        <section class="retro-section" data-label="ACADEMIC PUBLICATIONS">
+            <div class="retro-section-body">
+                <div class="retro-pub-box">
+                    <p>For a complete and up-to-date list of my publications, please visit my Google Scholar profile.</p>
+                    <a class="retro-btn" href="https://scholar.google.com/citations?user=Te2QzJkAAAAJ&hl=en" target="_blank" rel="noopener">
+                        &gt; View Google Scholar Profile
                     </a>
                 </div>
             </div>
+        </section>
 
-            <!-- Scholarship -->
-            <div style="margin-bottom: 40px;">
-                <h3 style="color: var(--text-primary); margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
-                    <i class="fas fa-award"></i> Scholarship &amp; Grants
-                </h3>
-
-                <div style="display: flex; flex-direction: column; gap: 15px;">
-                    <div style="display: flex; align-items: flex-start; gap: 15px; padding: 15px; background: var(--bg-secondary); border-radius: 10px;">
-                        <i class="fas fa-university" style="color: var(--accent-primary); margin-top: 3px;"></i>
-                        <div>
-                            <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">
-                                PhD Scholarship at AGH University
-                            </strong>
-                            <span style="color: var(--text-secondary); font-size: 0.95rem;">
-                                Granted PhD student at AGH University of Science and Technology
-                            </span>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; align-items: flex-start; gap: 15px; padding: 15px; background: var(--bg-secondary); border-radius: 10px;">
-                        <i class="fas fa-globe" style="color: var(--accent-primary); margin-top: 3px;"></i>
-                        <div>
-                            <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">
-                                Turkish Higher Education Scholarship
-                            </strong>
-                            <span style="color: var(--text-secondary); font-size: 0.95rem;">
-                                YTB (Türkiye Bursları) scholarship for Master's studies in Turkey
-                            </span>
-                        </div>
-                    </div>
+        <!-- ================= SCHOLARSHIP ================= -->
+        <section class="retro-section" data-label="SCHOLARSHIP &amp; GRANTS">
+            <div class="retro-section-body">
+                <div class="retro-scholar">
+                    <div class="retro-scholar-title">PhD Scholarship at AGH University</div>
+                    <div class="retro-scholar-sub">Granted PhD student at AGH University of Science and Technology</div>
+                </div>
+                <div class="retro-scholar">
+                    <div class="retro-scholar-title">Turkish Higher Education Scholarship</div>
+                    <div class="retro-scholar-sub">YTB (Türkiye Bursları) scholarship for Master's studies in Turkey</div>
                 </div>
             </div>
+        </section>
 
-            <!-- Collaboration Invitation -->
-            <div style="background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)); padding: 30px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 40px;">
-                <div style="text-align: center;">
-                    <i class="fas fa-handshake" style="font-size: 2rem; color: var(--accent-primary); margin-bottom: 15px;"></i>
-                    <h3 style="color: var(--text-primary); margin-bottom: 15px;">Research &amp; Development Collaboration</h3>
-                    <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6;">
-                        I am open to collaborating on C++ / Qt projects and research papers. If you would like to build something together or publish a paper, feel free to contact me.
-                    </p>
-                    <h4 style="color: var(--text-primary); font-family: 'Fira Code', monospace;">vmoeinifar[at]agh.edu.pl</h4>
-                </div>
-            </div>
+        <!-- ================= COLLABORATION ================= -->
+        <div class="retro-cta">
+            <h3>Research &amp; Development Collaboration</h3>
+            <p>I am open to collaborating on C++ / Qt projects and research papers. If you would like to build something together or publish a paper, feel free to contact me.</p>
+            <div class="email">vmoeinifar[at]agh.edu.pl</div>
         </div>
 
-        <!-- Back Button -->
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="index.html" style="
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                color: var(--text-primary);
-                text-decoration: none;
-                padding: 10px 20px;
-                border: 1px solid var(--border-color);
-                border-radius: 5px;
-                transition: all 0.3s ease;
-            " onmouseover="this.style.background='var(--bg-secondary)'; this.style.borderColor='var(--accent-primary)';"
-               onmouseout="this.style.background='transparent'; this.style.borderColor='var(--border-color)';">
-                <i class="fas fa-arrow-left"></i> Back to Home
-            </a>
+        <!-- ================= BACK ================= -->
+        <div class="retro-back">
+            <a href="index.html">&lt; cd .. / back to home</a>
         </div>
+
     </div>
-</section>
+</div>
